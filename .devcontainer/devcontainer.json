@@ -17,11 +17,17 @@
 	// "forwardPorts": [],
 
 	// Use 'postCreateCommand' to run commands after the container is created.
-	// "postCreateCommand": "pip install -r requirements.txt",
+	"postCreateCommand": "bash -lc 'set -e; rm -rf ~/.vscode-server/extensions/github.copilot* ~/.vscode-server/extensions/github.copilot-chat*; for ext in github.copilot github.copilot-chat; do i=0; until [ $i -ge 3 ]; do code --install-extension \"$ext\" --force && break; i=$((i+1)); sleep 2; done; done'",
 
 	// Install extensions automatically inside the container
 	"customizations": {
 		"vscode": {
+			"settings": {
+				"remote.extensionKind": {
+					"github.copilot": "workspace",
+					"github.copilot-chat": "workspace"
+				}
+			},
 			"extensions": [
 				"github.copilot",
 				"github.copilot-chat"
